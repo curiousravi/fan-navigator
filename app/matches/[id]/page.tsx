@@ -7,6 +7,12 @@ import { MatchHero } from "@/components/matches/MatchHero"
 import { VenueCard } from "@/components/location/VenueCard"
 import { NearbyPlaceCard } from "@/components/location/NearbyPlaceCard"
 
+export async function generateStaticParams() {
+  return TORONTO_MATCHES.map((match) => ({
+    id: match.id,
+  }));
+}
+
 // Next.js 15 requires async params
 export default async function MatchPage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;

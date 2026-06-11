@@ -15,7 +15,7 @@ export default function OfflinePage() {
     <main className="min-h-screen bg-surface-1 pb-24">
       <div className="bg-ink-primary text-white p-6 pt-12 pb-8 rounded-b-3xl mb-6 shadow-md text-center">
         <WifiOff className="w-12 h-12 mx-auto mb-4 text-white/50" />
-        <h1 className="text-[20px] font-bold mb-2">You're offline</h1>
+        <h1 className="text-[20px] font-bold mb-2">{"You're offline"}</h1>
         <p className="text-[13px] opacity-80 max-w-[280px] mx-auto">
           Your saved plan is still available below.
         </p>
