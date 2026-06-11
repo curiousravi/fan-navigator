@@ -1,0 +1,17 @@
+{
+  "name": "Fan Navigator — FIFA WC26 Toronto",
+  "short_name": "Fan Navigator",
+  "description": "Your FIFA World Cup 2026 Toronto match guide, Fan Fest finder, and visit planner",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#CC0000",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["sports", "travel", "navigation"],
+  "screenshots": []
+}

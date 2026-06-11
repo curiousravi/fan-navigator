@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fan Navigator — FIFA World Cup 2026 Toronto
 
-## Getting Started
+Fan Navigator is a Progressive Web App (PWA) built specifically to help visiting football fans attending the FIFA World Cup 2026 matches in Toronto. It allows users to discover matches, find Fan Fest activities, explore hand-picked nearby places for dining and transit, and build a personal offline-ready visit itinerary, complete with one-tap deep links for native Maps navigation.
 
-First, run the development server:
+## Phase 1 Scope
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This version (Phase 1) is designed to be highly reliable, fast, and fully offline capable without relying on external APIs. It contains **no API keys**, uses strictly bundled static data for all matches and places, and delegates all turn-by-turn navigation directly to the device's native mapping application (Apple Maps for iOS, Google Maps for Android and desktop) via deep-links.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Getting started locally is straightforward as no environment variables are needed for Phase 1:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install dependencies: `npm install`
+2. Start the development server: `npm run dev`
+3. Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+*Note: The `.env.local` file is deliberately omitted for Phase 1.*
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment to Cloudflare Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This application is configured for a zero-configuration deployment to Cloudflare Pages:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework Preset**: Next.js
+- **Build command**: `npm run build`
+- **Output directory**: `.next`
+- **Environment variables**: None required for Phase 1
 
-## Deploy on Vercel
+Simply connect this repository to Cloudflare Pages and deploy.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Updating Match Data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All match data is static. To update or add matches (such as knockout stage teams), edit the array in `lib/data/matches.ts`. No other code changes are necessary; the schedule and match pages will automatically reflect the new data.
+
+## Updating Nearby Places
+
+Curated nearby places (restaurants, transit, bars) are stored statically. Edit `lib/data/nearby.ts` to add or remove places. Ensure any new entries conform to the `CuratedPlace` interface defined in `lib/types.ts`.
+
+## Phase 2 Roadmap
+
+Future development in Phase 2 will introduce dynamic and live data via several external APIs:
+
+- `// TODO Phase 2: Replace curated data with live Google Places API Nearby Search`
+  - Unlocks real-time place discovery and live opening hours instead of hand-curated static lists.
+- `// TODO Phase 2: Add embedded Google Map tile using @googlemaps/js-api-loader`
+  - Unlocks inline map previews on venue and activity cards directly within the app.
+- `// TODO Phase 2: Show live transit disruptions from TTC API`
+  - Unlocks real-time warnings on the Match Detail page to help fans avoid delayed subway or streetcar lines.
+- `// TODO Phase 2: Replace static FAN_FEST_ACTIVITIES with live CMS fetch`
+  - Unlocks the ability for administrators to add, change, or cancel daily Fan Fest events without a code deployment.
+- `// TODO Phase 2: Add AI Itinerary Builder — POST to /api/itinerary with Claude API`
+  - Unlocks automatic schedule generation on the "My Plan" page based on a user's match tickets and interests.
+- `// TODO Phase 2: Add multi-language support — i18next with EN/FR/ES/AR/DE/PT`
+  - Unlocks the app for a global audience in their native language.
